@@ -1,0 +1,21 @@
+{
+  "name": "laioutr-storefront-health",
+  "version": "0.1.0",
+  "description": "Four analysis agents for a Laioutr project: SEO, Performance, Content and Conversion. Each measures one side of a storefront through the Laioutr Cockpit MCP, reports its figures and findings to the Operations Center, and leaves the fix to the AI Developer.",
+  "author": {
+    "name": "Laioutr GmbH"
+  },
+  "homepage": "https://github.com/laioutr/claude-marketplace",
+  "repository": "https://github.com/laioutr/claude-marketplace",
+  "license": "MIT",
+  "keywords": [
+    "laioutr",
+    "operations-center",
+    "seo",
+    "performance",
+    "core-web-vitals",
+    "content",
+    "conversion",
+    "checkout"
+  ]
+}

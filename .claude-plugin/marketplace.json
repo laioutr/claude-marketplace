@@ -36,6 +36,57 @@
         "design-system",
         "ux",
         "landing-pages"
+      ],
+      "category": "Design",
+      "groups": {
+        "quality": {
+          "label": "Design quality",
+          "labels": {
+            "de": "Designqualität"
+          }
+        }
+      }
+    },
+    {
+      "name": "laioutr-storefront-health",
+      "source": "./plugins/laioutr-storefront-health",
+      "description": "Four analysis agents for a Laioutr project: SEO, Performance, Content and Conversion. Each measures one side of a storefront through the Laioutr Cockpit and reports its figures and findings to the Operations Center.",
+      "homepage": "https://github.com/laioutr/claude-marketplace",
+      "license": "MIT",
+      "category": "Storefront health",
+      "groups": {
+        "seo": {
+          "label": "SEO",
+          "labels": {
+            "de": "SEO"
+          }
+        },
+        "performance": {
+          "label": "Performance",
+          "labels": {
+            "de": "Performance"
+          }
+        },
+        "content": {
+          "label": "Content",
+          "labels": {
+            "de": "Inhalt"
+          }
+        },
+        "commerce": {
+          "label": "Commerce",
+          "labels": {
+            "de": "Commerce"
+          }
+        }
+      },
+      "keywords": [
+        "laioutr",
+        "operations-center",
+        "seo",
+        "performance",
+        "content",
+        "conversion"
       ]
     }
   ]

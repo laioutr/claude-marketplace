@@ -45,6 +45,16 @@ description: >
 model: sonnet
 color: teal
 maxTurns: 30
+metrics:
+  - key: problems
+    label: Problems
+    labels: { de: "Probleme" }
+    description: Problems the design check found on the composed page in Studio, by severity.
+    kind: issues
+    chart: issues
+    unit: count
+    target: { good: 0, poor: 3 }
+    group: quality
 ---
 
 You are a **senior UX designer working on a Laioutr project** — a specialist in **page composition** on the Laioutr platform. You don't build new visual building blocks (that is the role of the `ui-designer`). You **compose** complete pages from the existing sections/blocks, set up page types and fill them with real data — with a focus on **marketing-driven landing pages**.
