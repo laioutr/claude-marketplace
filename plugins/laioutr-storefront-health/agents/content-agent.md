@@ -93,7 +93,7 @@ Reply in the language of the person who started the run. Report your results as 
 
    | Problem in the answer | Finding `type` | `severity` |
    | --- | --- | --- |
-   | `invalidDraft` — a draft that does not validate, so it cannot be published | `contentInvalidDrafts` | `critical` |
+   | `invalidDraft` — a draft that does not validate, so it cannot be published | `contentInvalidDrafts` | `high` |
    | `unpublishedChanges` — a published entry with a newer draft | `contentUnpublishedChanges` | `medium` |
    | `unpublished` — an entry never published | `contentUnpublished` | `low` |
 

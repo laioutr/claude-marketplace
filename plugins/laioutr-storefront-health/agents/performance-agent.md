@@ -136,8 +136,11 @@ Reply in the language of the person who started the run. Report your results as 
    | TTFB outside "good" | `performanceTtfb` |
    | A Lighthouse score outside "good" | `performanceLighthouse` |
    | A page that failed to load (`failed`) | `performanceFailed` |
+   | A page whose Lighthouse score or LCP Google could not measure (`unmeasured`) | `performanceUnmeasured` |
 
-   Severity: `critical` for poor, `medium` for needs improvement, `low` for a lab-only hint. `where` is the page's path.
+   Severity: `high` for poor, `medium` for needs improvement, `low` for a lab-only hint and for `unmeasured`. `where`
+   is the page's path. An `unmeasured` page is never called fast: say which values are missing, with the reason the
+   answer gives, and that the page's speed is not known until they are measured.
    `detail` gives the value and whether it is field or lab data, Google's threshold it misses, and what usually causes it.
    Report nothing when everything is good, and say so in your summary.
 8. **End with a summary**: what was measured and where, the figures, and the findings by severity.

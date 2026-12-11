@@ -37,20 +37,12 @@
         "ux",
         "landing-pages"
       ],
-      "category": "Design",
-      "groups": {
-        "quality": {
-          "label": "Design quality",
-          "labels": {
-            "de": "Designqualität"
-          }
-        }
-      }
+      "category": "Design"
     },
     {
       "name": "laioutr-storefront-health",
       "source": "./plugins/laioutr-storefront-health",
-      "description": "Four analysis agents for a Laioutr project: SEO, Performance, Content and Conversion. Each measures one side of a storefront through the Laioutr Cockpit and reports its figures and findings to the Operations Center.",
+      "description": "Ten analysis agents for a Laioutr project, in five families: SEO, Performance, Content, Commerce and Design quality. Each reads one side of a storefront through the Laioutr Cockpit and reports its figures and findings to the Operations Center.",
       "homepage": "https://github.com/laioutr/claude-marketplace",
       "license": "MIT",
       "category": "Storefront health",
@@ -77,6 +69,12 @@
           "label": "Commerce",
           "labels": {
             "de": "Commerce"
+          }
+        },
+        "design": {
+          "label": "Design quality",
+          "labels": {
+            "de": "Designqualität"
           }
         }
       },

@@ -113,9 +113,9 @@ Reply in the language of the person who started the run. Report your results as 
 
    | Issue in the answer | Finding `type` | `severity` |
    | --- | --- | --- |
-   | `notFound` — the sitemap lists a page that answers 404 or 410 | `seoNotFound` | `critical` |
-   | `unreachable` — the page did not load | `seoUnreachable` | `critical` |
-   | `noindex` | `seoNoindex` | `critical` |
+   | `notFound` — the sitemap lists a page that answers 404 or 410 | `seoNotFound` | `high` |
+   | `unreachable` — the page did not load | `seoUnreachable` | `high` |
+   | `noindex` | `seoNoindex` | `high` |
    | `canonicalElsewhere` — its canonical points at another address | `seoCanonical` | `medium` |
    | `duplicateTitle` | `seoDuplicateTitle` | `medium` |
    | `hreflangOffSite` — an alternate outside the shop's own domains, or not a valid address | `seoHreflangOffSite` | `medium` |
