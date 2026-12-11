@@ -30,7 +30,7 @@ some other way. The two reporting tools take neither: the run's own key tells th
 - **Once per run**, after measuring, with every declared value the measurement answered.
 - **Only keys the agent declares**, spelled as declared (snake_case). The measuring tools answer their own `signals`
   under older camelCase keys; each agent file has the table that maps one to the other.
-- **The value is copied from the tool's answer, never computed, rounded or estimated.** A value the answer does not hold
+- **The value is copied from the tool's answer, or counted exactly from it the way the agent file says; never estimated, and never converted or rounded beyond what the agent file says.** A value the answer does not hold
   is left out, not reported as 0.
 - `scope` only where the metric declares `scopes`, and only one of them.
 - `before` only where a metric is a `comparison` and the run knows the value before its change.
@@ -50,7 +50,7 @@ some other way. The two reporting tools take neither: the run's own key tells th
 
 - **One finding per kind of problem**, of the `type` the agent file names for it, spelled the same on every run, so a
   finding of the next run lines up with this one and a fixed problem is seen as fixed.
-- **`severity`** is `critical`, `medium` or `low`, as the agent file assigns them.
+- **`severity`** is `high`, `medium` or `low`, as the agent file assigns them; any other value is refused.
 - **`title`**: one sentence naming the problem and how many places it affects.
 - **`detail`**: what was found, from the tool's answer; the suggested change where it is clear; why it matters, in one
   sentence. Enough for the AI Developer to start a fix without measuring again.

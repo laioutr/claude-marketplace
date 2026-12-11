@@ -1,7 +1,7 @@
 {
   "name": "laioutr-storefront-health",
   "version": "0.1.0",
-  "description": "Four analysis agents for a Laioutr project: SEO, Performance, Content and Conversion. Each measures one side of a storefront through the Laioutr Cockpit MCP, reports its figures and findings to the Operations Center, and leaves the fix to the AI Developer.",
+  "description": "Ten analysis agents for a Laioutr project, in five families: SEO, Performance, Content, Commerce and Design quality. Each reads one side of a storefront through the Laioutr Cockpit MCP, reports its figures and findings to the Operations Center, and leaves the fix to the AI Developer.",
   "author": {
     "name": "Laioutr GmbH"
   },
@@ -16,6 +16,9 @@
     "core-web-vitals",
     "content",
     "conversion",
-    "checkout"
+    "checkout",
+    "design",
+    "accessibility",
+    "email"
   ]
 }
