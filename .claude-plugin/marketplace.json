@@ -37,7 +37,8 @@
         "ux",
         "landing-pages"
       ],
-      "category": "Design"
+      "category": "Design",
+      "operationsCenter": false
     },
     {
       "name": "laioutr-storefront-health",
