@@ -40,7 +40,7 @@ Use the same segment for assets, routes and pages, and name your public-assets f
 
 - **Public assets.** Put files in `src/runtime/app/public/app-<name>/`. They are served at `/app-<name>/…`. That is where `defineOrchestr.meta({ logoUrl })` points (`/app-shopify/shopify-logo.svg`), along with any image, font or icon your runtime references. Register the folder once in `module.ts` with `nuxt.options.nitro.publicAssets.push({ dir: resolveRuntimeModule('./app/public') })`. The app starter does not do this for you.
 - **Custom Vue pages** your app adds to the router go under `/app-<name>/…`.
-- **Fetch endpoints** your own JS calls go under `/api/app-<name>/…`.
+- **Fetch endpoints** go under `/api/app-<name>/…`. Register one only for what an [action](../../writing-section-block-definitions/references/mutations-use-action-tokens.md) cannot do, such as a `GET` response a shared cache should keep. A form submission or any other request for the server to do something is an Orchestr action, not a route.
 - **Redirect endpoints** that an external service or a click sends the browser to go under `/api/app-<name>/…`.
 - **Inbound webhooks** go under `/api/app-<name>/webhooks/…`. No platform gate protects them, so verify the vendor's signature yourself.
 

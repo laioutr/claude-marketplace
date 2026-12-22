@@ -149,6 +149,19 @@ the contract between frontend, Orchestr and apps.
 | **Action handler** | Mutations and side effects | `.actionHandler` | <https://docs.laioutr.com/frontend/orchestr/actions> |
 | **Page index** | Enumerate the concrete pages behind a dynamic page type | `.pageIndex` | <https://docs.laioutr.com/frontend/orchestr/page-index> |
 
+### Client-server interactions are actions
+
+When the browser asks the server to do something (submit a form, sign up,
+book, save), use an action token with `useMutationAction`, even when the
+handler only forwards to an external service such as a CRM. Never
+`addServerHandler` your own route and `$fetch` it from a component. A
+project turns on bot protection for an action by listing its token in
+`laioutrrc.json` → `config.botProtection.actions` (with a provider app
+installed); a route stays open to bots until you add the check by hand on
+the server and in the client. Routes are for webhooks, OAuth callbacks,
+files and feeds, and `GET` responses a shared cache should keep. See
+<https://docs.laioutr.com/apps/app-development/best-practice>.
+
 ### Building blocks
 
 - **Tokens** — `defineQueryToken`, `defineLinkToken`, `defineActionToken`
