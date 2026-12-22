@@ -776,3 +776,13 @@ Cockpit/Cloud/ops skills. New on `origin/main` and excluded:
   date-type wording). The entity and action skills also passed a
   description-only trigger test. Not done: a RED baseline against the
   pre-edit skills.
+
+## Actions before server routes (2026-12-22)
+
+Written here, not carried over from the monorepo. A contact form in a
+Laioutr app shipped with its own server route, so its project could not
+turn on bot protection for it. `laioutr-platform/SKILL.md` now states that
+client-server interactions are actions, `app-path-prefixing` no longer
+offers a route for every fetch endpoint, and `mutations-use-action-tokens`
+gives bot protection as a reason. Keep these edits when re-syncing. The
+public counterpart is the docs' Best Practice page.

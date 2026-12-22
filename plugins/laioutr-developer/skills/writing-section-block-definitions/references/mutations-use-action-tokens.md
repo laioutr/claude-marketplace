@@ -1,6 +1,6 @@
 # Mutations Go Through Orchestr Action Tokens
 
-When one of your Sections, Blocks or data-connected components changes state or calls a backend imperatively (add to cart, submit a form, subscribe, register, save, delete, redeem a code), call it through an **Orchestr action token** with `useMutationAction(Token)`, or with `fetchAction(Token, input)` when you need no mutation state. Never inline the call: no `$fetch` / `useFetch`, no direct backend SDK or API call, no hand-built `POST` to `/api/orchestr/action/...`.
+When one of your Sections, Blocks or data-connected components changes state or calls a backend imperatively (add to cart, submit a form, subscribe, register, save, delete, redeem a code), call it through an **Orchestr action token** with `useMutationAction(Token)`, or with `fetchAction(Token, input)` when you need no mutation state. Never inline the call: no `$fetch` / `useFetch` (not to your own server route either), no direct backend SDK or API call, no hand-built `POST` to `/api/orchestr/action/...`.
 
 Split the work across the layers. The presentational component in `src/runtime/app/components/` emits the intent and takes a `loading` prop. The Section or Block wires that event to `useMutationAction`. The token itself lives in `src/runtime/shared/tokens/`, so your server handler and your frontend import the same value.
 
@@ -66,6 +66,7 @@ Namespace a custom token with your app's name, as `<your-app>/<feature>/<action>
 2. **Inline calls skip the pipeline.** `fetchAction` attaches the client environment (market, language, preview) and fires the `orchestr:action:*` runtime hooks. `useMutationAction` adds the `orchestr:action:mutation:*` lifecycle hooks on top. Action middleware and typed errors run on the server. A `$fetch` gets none of this, so other apps listening to those hooks never see your mutation.
 3. **Backend credentials stay on the server.** An action handler runs as a server route. A direct SDK or API call from a component runs in the visitor's browser, along with whatever key it needs.
 4. **The component stays reusable and testable.** A presentational component that only emits can be rendered in Storybook and reused by another Block. One that calls an action is welded to that action.
+5. **A project can protect an action from bots without a code change.** It lists the token in `laioutrrc.json` under `config.botProtection.actions`, with a bot-protection provider app installed. A public form that posts to its own server route has no such switch: bots fill the CRM behind it until someone adds the check on the server and in the client. See [Bot Protection](https://docs.laioutr.com/frontend/features/bot-protection).
 
 ## When the token doesn't exist yet
 
