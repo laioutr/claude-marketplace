@@ -4,7 +4,7 @@ Tracks what was carried over from `laioutr/.claude/` and the package-local
 `packages/*/.claude/` folders into this plugin, what was rewritten, and
 what was intentionally excluded.
 
-Current composition (2026-10-14): 11 skills, 0 agents, 67 read-on-demand
+Current composition (2026-12-26): 11 skills, 0 agents, 68 read-on-demand
 reference files, 1 MCP server config. The sections below are a history
 of how it got here; **"Re-syncing from the monorepo"** has the current
 source-to-plugin table.
@@ -187,6 +187,7 @@ repo's `content/`) or `~` (the maintainer's user-level skills).
 | `laioutr-platform/SKILL.md` Orchestr section | docs: `1.frontend/4.Orchestr/`, coding-standards "Orchestr" |
 | `writing-section-block-definitions/references/` `block-naming`, `components-render-without-blocking`, `forbidden-field-names`, `mutations-use-action-tokens`, `per-field-text-styling`, `schema-field-if`, `section-config-standard`, `shared-field-factories`, `shared-field-options` | `packages/ui-app/.claude/rules/<same name>.md` |
 | `writing-section-block-definitions/references/consuming-query-fields` | `packages/ui-app/CLAUDE.md` + docs: `consuming-query-fields.md` |
+| `writing-section-block-definitions/references/loading-data-in-components` | plugin-original; docs: `1.Frontend/4.Orchestr/client-store.md`, `Actions.md`, `optimistic-changes.md` |
 | `writing-section-block-definitions/references/sizing` | `packages/ui-kit/.claude/rules/sizing.md` + docs: `sizer.md` |
 | `writing-section-block-definitions/references/tracking-never-degrades-the-page` | `.claude/rules/tracking-never-degrades-the-page.md` |
 | `writing-section-block-definitions/references/ai-metadata` | `.claude/rules/ai-component-metadata.md` + docs: section/block definitions "AI metadata" |
@@ -786,3 +787,15 @@ client-server interactions are actions, `app-path-prefixing` no longer
 offers a route for every fetch endpoint, and `mutations-use-action-tokens`
 gives bot protection as a reason. Keep these edits when re-syncing. The
 public counterpart is the docs' Best Practice page.
+
+## Client API of Orchestr 0.100 to 0.104 (2026-12-26)
+
+Orchestr replaced its client composables, and core 0.101 dropped Pinia and
+Pinia Colada. Every example now uses `useActionMutation`, `useActionQuery`,
+`useEntityQuery` and `entityQueryUrl`. The new reference
+`loading-data-in-components` holds the one table of old and new names, with
+the version each new one needs. `invalidates` is part of the token design,
+`actionErrorOf` replaces the hand-written name check, and `computedAsync` is
+gone because Frontend Core no longer auto-imports VueUse. The optimistic
+options and `usePageSubject` are marked as 0.104: correct the number if
+that release gets another one.

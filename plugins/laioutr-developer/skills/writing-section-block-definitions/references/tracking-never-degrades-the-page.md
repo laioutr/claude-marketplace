@@ -46,7 +46,7 @@ const onSelect = () => {
 This is the subtler form, and the one that actually bites. A payload read that throws inside a `try` around a mutation is caught by that mutation's `catch`. A **successful** add to cart then reports a failure to the visitor.
 
 ```ts
-const addToCartMutation = useMutationAction(CartAddItemsAction);
+const addToCartMutation = useActionMutation(CartAddItemsAction);
 const toaster = useToasterStore();
 const { t } = useLocale();
 
@@ -88,7 +88,7 @@ const addToCart = async (quantity: number) => {
 
 Emit **after** the effect it reports, outside the `try` that guards that effect.
 
-`useAnalytics`, `useMutationAction`, `useToasterStore` and `useLocale` are auto-imports. For an event of your own, define a token with `defineAnalyticsEventToken` from `@laioutr-core/core-types/analytics`, under your app's namespace (`my-laioutr-app/quote_requested`).
+`useAnalytics`, `useActionMutation`, `useToasterStore` and `useLocale` are auto-imports. For an event of your own, define a token with `defineAnalyticsEventToken` from `@laioutr-core/core-types/analytics`, under your app's namespace (`my-laioutr-app/quote_requested`).
 
 ## Why
 

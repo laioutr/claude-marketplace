@@ -41,9 +41,10 @@ All of these are auto-imported (`#imports`). See [Actions → Frontend Usage](ht
 
 | Composable | Use for |
 |---|---|
-| `useMutationAction(Token)` | Event-driven calls (a button, a form submit). pinia-colada `useMutation`. |
-| `useQueryAction(Token, input?)` | On-demand reads that run on mount and re-run when the input changes. pinia-colada `useQuery`. If the action throws while rendering on the server, the whole page fails, so use `useFetchAction` for a read that may throw. |
-| `fetchAction(Token, input?)` | A bare POST with no caching. Returns the decoded output or throws. |
-| `useFetchAction(Token, input?)` | Like `fetchAction`, but through `useAsyncData`, so it runs once on the server during SSR. |
+| `useActionMutation(Token)` | Event-driven calls that change something (a button, a form submit). Loads again what the token names in `invalidates`. |
+| `useActionQuery(Token, input, options?)` | On-demand reads that run with the component and again when the input changes. Never throws: read `error`. Pass `server: false` when the answer belongs to one visitor. |
+| `fetchAction(Token, input?)` | A bare POST with no caching, for code outside a component. Returns the decoded output or throws. |
+
+`useMutationAction`, `useQueryAction` and `useFetchAction` are the deprecated names from before orchestr 0.100.
 
 Each action is served at `POST /api/orchestr/action/<token-name>`.

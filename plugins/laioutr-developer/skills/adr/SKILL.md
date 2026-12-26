@@ -113,7 +113,7 @@ Present the complete ADR to the user before writing the file. The user may want 
 
 **Slug:** Lowercase, hyphenated summary of the decision. Verb-first when possible.
 - `0001-use-nuxt-i18n-for-multi-market.md`
-- `0002-adopt-pinia-colada-for-data-fetching.md`
+- `0002-load-stock-levels-in-the-browser.md`
 
 ## Template
 
