@@ -53,7 +53,7 @@ const page = computed(() => props.products?.pagination.current ?? 1);
 ## Limits to know
 
 - Links nest at most two levels. Orchestr rejects deeper chains with a `LinkRecursionError`.
-- Filters, sorting and paging change through the URL: build it with `entityQueryUrl(props.products, { page: 2 })` (`buildQueryUrl` before orchestr 0.102), which returns a path for `NuxtLink` or the router. Other changes are `limit`, `sort`, `addFilter`, `removeFilter` and `resetFilters` and push it with the router. Never mutate the prop. See [Consuming Query Fields](https://docs.laioutr.com/apps/app-development/consuming-query-fields).
+- Filters, sorting and paging change through the URL: build it with `entityQueryUrl(props.products, { page: 2 })` (`buildQueryUrl` before orchestr 0.102). It returns a path for `NuxtLink` or `router.push`. Other changes are `limit`, `sort`, `addFilter`, `removeFilter` and `resetFilters`. Never mutate the prop. See [Consuming Query Fields](https://docs.laioutr.com/apps/app-development/consuming-query-fields).
 
 - A list without entities has more than one cause. `useEntityQueryControls(() => props.products)` gives `emptyCase` (`'pastEnd'`, `'filtered'` or `'empty'`) and the links out of it, with orchestr 0.103 or later. A failed query gives no `emptyCase`, so an outage does not read as "nothing found".
 
