@@ -11,44 +11,32 @@ if (import.meta.client) {
   addresses.value = loaded;
 }
 
-// ✅ the request starts now, the section renders now
-const addresses = ref<ActionTokenOutputOf<typeof AddressGetAllAction>['addresses']>([]);
-
-if (import.meta.client) {
-  fetchAction(AddressGetAllAction)
-    .then((result) => {
-      addresses.value = result.addresses;
-    })
-    .catch((error) => {
-      console.warn('[my-laioutr-app] The saved addresses could not load.', error);
-    });
-}
+// ✅ the request starts after the hydration, the section renders now
+const { data, error } = useActionQuery(AddressGetAllAction, undefined, { server: false });
+const addresses = computed(() => data.value?.addresses ?? []);
 ```
 
-`fetchAction` and `ref` are auto-imports from `#imports`; `AddressGetAllAction` comes from `@laioutr-core/canonical-types/ecommerce`, `ActionTokenOutputOf` from `@laioutr-core/core-types/orchestr`. Prefix the warning with your app's name.
+`useActionQuery` is an auto-import from `#imports` (orchestr 0.100 or later); `AddressGetAllAction` comes from `@laioutr-core/canonical-types/ecommerce`. `server: false` keeps the visitor's addresses out of the HTML that a shared cache can store.
 
 Three obligations come with it:
 
-- **Hold the result in a `ref`** that starts `undefined` or empty, and derive everything else from it.
+- **Derive everything from the refs of the composable.** `data` is `undefined` until the answer lands.
 - **Keep the template safe for that starting value.** Computeds return `[]` / `undefined`, and the props you pass down are optional. A component that needs a `v-if` around its whole template to survive the empty state never had its empty state designed.
-- **Catch the rejection.** The `await` used to carry it to the Suspense boundary. Without a `.catch`, it becomes an unhandled rejection, and the component keeps stale contents with nothing in the console.
+- **Handle the failure.** `useActionQuery` and `useEntityQuery` never throw: read `error`. When you call `fetchAction` yourself, add a `.catch`. Without it, the failure becomes an unhandled rejection, and the component keeps stale contents.
 
 ## Composables that return refs
 
-`useFetchAction(Token, input)` returns `data` and `error` refs that fill in. The [Actions docs](https://docs.laioutr.com/frontend/orchestr/actions#usefetchaction) show it with `await`. In a Section or Block, call it without the `await` and render from the refs.
-
-When the request follows a reactive input instead of running once, use VueUse's `computedAsync` (auto-imported, because Frontend Core installs `@vueuse/nuxt`). It returns a ref that updates when each promise resolves, and never suspends the component:
+`useEntityQuery` and `useActionQuery` return refs that fill in and never suspend the component. Call them without `await`. For a request that follows a reactive input, pass a getter:
 
 ```ts
 // OrderGetStatisticsAction from '@laioutr-core/canonical-types/ecommerce'
 const year = ref(new Date().getFullYear());
 
-const months = computedAsync(
-  async () => (await fetchAction(OrderGetStatisticsAction, { year: year.value })).months,
-  [],
-  { onError: (error) => console.warn('[my-laioutr-app] The order statistics could not load.', error) },
-);
+const { data, isFetching } = useActionQuery(OrderGetStatisticsAction, () => ({ year: year.value }), { server: false });
+const months = computed(() => data.value?.months ?? []);
 ```
+
+While the next year loads, `data` keeps the answer shown last. [`loading-data-in-components.md`](./loading-data-in-components.md) says which composable fits which data.
 
 ## Loading a heavy component
 
@@ -59,11 +47,11 @@ Split it with `defineAsyncComponent(() => import('../components/HeavyMap.vue'))`
 1. **One slow component holds the whole page.** The root Suspense waits for every async `setup()` beneath it. Your Section shares that boundary with every other Section on the page, so its round trip becomes the page's time to interactive.
 2. **Chrome multiplies the cost.** A header, footer or flyout Section renders on every route, so an `await` there is paid on every navigation, not once.
 3. **The empty state is part of the contract.** Data can be slow, missing, or fail. A component that renders without it degrades to empty instead of blocking the page.
-4. **A swallowed rejection is invisible.** Without `.catch` (or `onError`), a failed load leaves old data on screen and no trace in the console.
+4. **A swallowed rejection is invisible.** Without a look at `error`, a failed load leaves old data on screen and no trace in the console.
 
 ## When this doesn't apply
 
-An `await` is fine wherever it does not run during setup: an event handler, a `watch` callback, `onMounted`, a `computedAsync` body, or a mutation's `mutateAsync`. Those are the normal case, and nothing here restricts them.
+An `await` is fine wherever it does not run during setup: an event handler, a `watch` callback, `onMounted`, or a mutation's `mutateAsync`. Those are the normal case, and nothing here restricts them.
 
 ## How to check
 

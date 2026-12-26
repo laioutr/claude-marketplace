@@ -23,7 +23,7 @@ upstream `@laioutr-core/ui-kit` / `ui` components, `@laioutr-app/ui`
 sections), prefer the
 official Laioutr docs MCP server (`laioutr-docs`, registered in this
 plugin's `.mcp.json` at `https://docs.laioutr.com/mcp`) over guessing.
-For general Vue, Nuxt, TypeScript, Pinia, UnoCSS, Storybook, and
+For general Vue, Nuxt, TypeScript, UnoCSS, Storybook, and
 Playwright questions, prefer Context7 MCP if available.
 
 ## Laioutr Platform Overview
@@ -46,7 +46,8 @@ Internal namespaces (`@laioutr-private/*`) are not visible externally.
 
 - `@laioutr-core/frontend-core` — Required Nuxt module for all storefronts
   (routing, state, data fetching)
-- `@laioutr-core/orchestr` — Data orchestration layer using Pinia Colada
+- `@laioutr-core/orchestr` — Data orchestration layer: handlers on the
+  server, and a client store with composables in the browser
 - `@laioutr-core/kit` — Utility functions and composables for building
   Laioutr Apps
 - `@laioutr-core/core-types` — Shared TypeScript types for the platform
@@ -152,7 +153,7 @@ the contract between frontend, Orchestr and apps.
 ### Client-server interactions are actions
 
 When the browser asks the server to do something (submit a form, sign up,
-book, save), use an action token with `useMutationAction`, even when the
+book, save), use an action token with `useActionMutation`, even when the
 handler only forwards to an external service such as a CRM. Never
 `addServerHandler` your own route and `$fetch` it from a component. A
 project turns on bot protection for an action by listing its token in
@@ -161,6 +162,18 @@ installed); a route stays open to bots until you add the check by hand on
 the server and in the client. Routes are for webhooks, OAuth callbacks,
 files and feeds, and `GET` responses a shared cache should keep. See
 <https://docs.laioutr.com/apps/app-development/best-practice>.
+
+### Reading data in the browser
+
+A `query` field fills a prop. For anything else, use the composables of
+Orchestr: `useEntityQuery` (entities), `useActionQuery` (an action that
+only reads), `useEntityCache` (what is already loaded). Data of one
+visitor always gets `server: false`. An action names the queries it
+changes in `invalidates` of its token, so nothing loads data again by
+hand. `useOrchestrStore`, `useQueryAction`, `useMutationAction`,
+`useFetchAction` and `buildQueryUrl` are deprecated. The table with every
+composable, its version and the old names is in
+[`loading-data-in-components.md`](../writing-section-block-definitions/references/loading-data-in-components.md).
 
 ### Building blocks
 

@@ -1,13 +1,13 @@
 ---
 name: designing-action-tokens
-description: Use when adding or reshaping an action token (`defineActionToken`, a `.action.ts` handler or a shared token file) in a Laioutr app module. An action is an imperative call the frontend makes to the backend, either a mutation (add to cart, subscribe, register, book, submit a form, save, delete) or an on-demand read with no entity behind it (a checkout URL, the current customer, a balance, a download URL). Also use when a section, block or component in your app needs `useMutationAction`, `useQueryAction` or `fetchAction` for a side effect and no fitting action token exists yet, or before asking Laioutr for a new canonical action. Not for loading entity data (a query token) or for a relationship between entities (a link token).
+description: Use when adding or reshaping an action token (`defineActionToken`, a `.action.ts` handler or a shared token file) in a Laioutr app module. An action is an imperative call the frontend makes to the backend, either a mutation (add to cart, subscribe, register, book, submit a form, save, delete) or an on-demand read with no entity behind it (a checkout URL, the current customer, a balance, a download URL). Also use when a section, block or component in your app needs `useActionMutation`, `useActionQuery` or `fetchAction` for a backend call and no fitting action token exists yet, or before asking Laioutr for a new canonical action. Not for loading entity data (a query token) or for a relationship between entities (a link token).
 ---
 
 # Designing Action Tokens
 
 ## Overview
 
-An action token is the **contract for one imperative call**. It is the seam between `useMutationAction` / `fetchAction` in the frontend and an action handler on the server. `defineActionToken(name, { input, output })` returns a tagged string. The token file declares **only** the name, the input schema, the output schema and, in JSDoc, the errors the call throws. The handler lives elsewhere.
+An action token is the **contract for one imperative call**. It is the seam between `useActionMutation` / `useActionQuery` / `fetchAction` in the frontend and an action handler on the server. `defineActionToken(name, { input, output })` returns a tagged string. The token file declares **only** the name, the input schema, the output schema, the data that a call makes old (`invalidates`) and, in JSDoc, the errors the call throws. The handler lives elsewhere.
 
 An action is **researched and its shape proposed before it is written**. Look at internal prior art first (canonical siblings and your app's own tokens), then at the backend systems the handler will call. Their operations *are* the contract your input and output must line up with, and the research routinely changes the design. You may discover that a backend has no such operation, or keys a field differently.
 
@@ -51,6 +51,8 @@ import { PersonName } from '@laioutr-core/canonical-types';
  * @throws {@link AppointmentSlotTakenError}
  */
 export const StoreAppointmentBookAction = defineActionToken('store-locator/appointment/book', {
+  // Each list of appointments on the page has the new one when the call resolves.
+  invalidates: { entityQueries: [StoreAppointmentsQuery] },
   input: z.object({
     storeId: z.string(),
     start: DateTime,
@@ -64,7 +66,9 @@ export const StoreAppointmentBookAction = defineActionToken('store-locator/appoi
 ```
 
 - **Handler:** `src/runtime/server/orchestr/<feature>/<verb>.action.ts`, with `export default defineMyAppAction(StoreAppointmentBookAction, async ({ input, context, clientEnv }) => { … })`. Here `defineMyAppAction` is your base orchestr's `.actionHandler` ([Actions](https://docs.laioutr.com/frontend/orchestr/actions#action-handler), [Coding Standards → Orchestr](https://docs.laioutr.com/apps/app-development/coding-standards#orchestr)).
-- **Frontend:** `const { mutateAsync, isLoading } = useMutationAction(StoreAppointmentBookAction)`. It is auto-imported, like `useQueryAction`, `fetchAction` and `useFetchAction`.
+- **Frontend:** `const { mutateAsync, isPending } = useActionMutation(StoreAppointmentBookAction)`. It is auto-imported, like `useActionQuery` for an action that only reads, and `fetchAction`.
+- **`invalidates`:** name each query and each read action whose answer the call changes, as `{ entityQueries: [Token], actionQueries: [Token] }`. The page then loads what it shows of them again. Leave it out for an action that only reads. A forgotten entry shows old data after a successful call.
+- **`staleTime`:** for a read action, the milliseconds until `useActionQuery` loads the answer again when the visitor returns. The default is 5000.
 - **Endpoint:** `POST /api/orchestr/action/store-locator/appointment/book`. Input travels as JSON and is validated against `input` before the handler runs. Output returns as turbo-stream.
 
 ## Naming
