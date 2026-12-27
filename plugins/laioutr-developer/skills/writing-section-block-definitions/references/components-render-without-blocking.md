@@ -12,11 +12,11 @@ if (import.meta.client) {
 }
 
 // ✅ the request starts after the hydration, the section renders now
-const { data, error } = useActionQuery(AddressGetAllAction, undefined, { server: false });
+const { data, error } = useActionQuery(AddressGetAllAction, undefined, { loading: 'deferred' });
 const addresses = computed(() => data.value?.addresses ?? []);
 ```
 
-`useActionQuery` is an auto-import from `#imports` (orchestr 0.100 or later); `AddressGetAllAction` comes from `@laioutr-core/canonical-types/ecommerce`. `server: false` keeps the visitor's addresses out of the HTML that a shared cache can store.
+`useActionQuery` is an auto-import from `#imports` (orchestr 0.100 or later); `AddressGetAllAction` comes from `@laioutr-core/canonical-types/ecommerce`. `loading: 'deferred'` (before core 0.105: `server: false`) keeps the visitor's addresses out of the HTML that a shared cache can store.
 
 Three obligations come with it:
 
@@ -32,7 +32,7 @@ Three obligations come with it:
 // OrderGetStatisticsAction from '@laioutr-core/canonical-types/ecommerce'
 const year = ref(new Date().getFullYear());
 
-const { data, isFetching } = useActionQuery(OrderGetStatisticsAction, () => ({ year: year.value }), { server: false });
+const { data, isFetching } = useActionQuery(OrderGetStatisticsAction, () => ({ year: year.value }), { loading: 'deferred' });
 const months = computed(() => data.value?.months ?? []);
 ```
 

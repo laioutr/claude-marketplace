@@ -168,7 +168,8 @@ files and feeds, and `GET` responses a shared cache should keep. See
 A `query` field fills a prop. For anything else, use the composables of
 Orchestr: `useEntityQuery` (entities), `useActionQuery` (an action that
 only reads), `useEntityCache` (what is already loaded). Data of one
-visitor always gets `server: false`. An action names the queries it
+visitor always gets `loading: 'deferred'` (`server: false` before
+core 0.105). An action names the queries it
 changes in `invalidates` of its token, so nothing loads data again by
 hand. `useOrchestrStore`, `useQueryAction`, `useMutationAction`,
 `useFetchAction` and `buildQueryUrl` are deprecated. The table with every
