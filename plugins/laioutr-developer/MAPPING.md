@@ -799,3 +799,12 @@ the version each new one needs. `invalidates` is part of the token design,
 gone because Frontend Core no longer auto-imports VueUse. The optimistic
 options and `usePageSubject` are marked as 0.104: correct the number if
 that release gets another one.
+
+## Loading states of core 0.105 (2026-12-27)
+
+A page opens with the data that the browser already has. The new reference
+`loading-states` holds the marks of a `query` field, `states` and
+`defineClientQueryHandler`. `useEntityQuery` and `useActionQuery` use the
+same words: `data`, `loading: 'deferred'`, `absent`. The examples use the
+new names, and `loading-data-in-components` says what to write on core
+0.100 to 0.104. Correct the number if that release gets another one.

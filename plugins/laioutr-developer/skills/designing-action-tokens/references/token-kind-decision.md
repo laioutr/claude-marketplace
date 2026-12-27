@@ -42,7 +42,7 @@ All of these are auto-imported (`#imports`). See [Actions → Frontend Usage](ht
 | Composable | Use for |
 |---|---|
 | `useActionMutation(Token)` | Event-driven calls that change something (a button, a form submit). Loads again what the token names in `invalidates`. |
-| `useActionQuery(Token, input, options?)` | On-demand reads that run with the component and again when the input changes. Never throws: read `error`. Pass `server: false` when the answer belongs to one visitor. |
+| `useActionQuery(Token, input, options?)` | On-demand reads that run with the component and again when the input changes. Never throws: read `error`. Pass `loading: 'deferred'` (`server: false` before core 0.105) when the answer belongs to one visitor. |
 | `fetchAction(Token, input?)` | A bare POST with no caching, for code outside a component. Returns the decoded output or throws. |
 
 `useMutationAction`, `useQueryAction` and `useFetchAction` are the deprecated names from before orchestr 0.100.
